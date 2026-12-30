@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./assets/fonts/SpaceGrotesk.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("./assets/fonts/DMSans.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* Alongio Palette (1:1 with design/system/tokens.json) */
+  --color-cream: #F8F1E5;
+  --color-ink: #29272B;
+  --color-pink: #E88C9F;
+  --color-indigo: #A6A3E3;
+  --color-yellow: #F3D36B;
+  --color-green: #A1C5A1;
+  --color-lavender: #DDD5F3;
+  --color-muted: #70686A;
+
+  /* Typography Families */
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  /* Web Typography Scale (design/TOKENS.md) */
+  --text-hero: clamp(2.25rem, 5vw, 4rem);
+  --text-hero--line-height: 1.08;
+  --text-hero--letter-spacing: -0.03em;
+
+  --text-display: clamp(1.875rem, 3.6vw, 2.75rem);
+  --text-display--line-height: 1.14;
+  --text-display--letter-spacing: -0.025em;
+
+  --text-heading: clamp(1.25rem, 2vw, 1.5rem);
+  --text-heading--line-height: 1.22;
+  --text-heading--letter-spacing: -0.02em;
+
+  --text-subheading: 1.125rem;
+  --text-subheading--line-height: 1.28;
+  --text-subheading--letter-spacing: -0.015em;
+
+  --text-body-lg: clamp(1rem, 1.4vw, 1.125rem);
+  --text-body-lg--line-height: 1.55;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.55;
+
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.45;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.06em;
+
+  --text-button: 0.9375rem;
+  --text-button--line-height: 1;
+
+  /* Radii (1:1 with design/TOKENS.md) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-pill: 999px;
+
+  /* Flat Bauhaus Offsets (default cards stay flat) */
+  --shadow-sticker: 4px 4px 0 #29272B;
+  --shadow-sticker-sm: 2px 2px 0 #29272B;
+
+  /* Motion Curves & Durations (1:1 with design/system/tokens.json) */
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --duration-press: 90ms;
+  --duration-release: 140ms;
+  --duration-state: 180ms;
+  --duration-nav: 220ms;
+  --duration-modal-enter: 240ms;
+  --duration-modal-exit: 180ms;
+  --duration-celebration: 480ms;
+}
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
