@@ -33,6 +33,7 @@ Lean version of `alongio-v1`'s `src/` layout—each folder serves the exact same
 - **Components:** Arrow functions + `export default` (plus clean barrel `index.ts` exports). Respect `verbatimModuleSyntax` (`import type` for types) and `erasableSyntaxOnly` (no TS `enum`) per `tsconfig.app.json`.
 - **React Compiler Aware:** Write pure render logic; avoid manual `useMemo`/`useCallback` unless profiling shows a genuine need.
 - **Strict Design Tokens (`@theme` in `src/index.css`):** Never hardcode ad-hoc hex values or arbitrary font families in JSX—use Tailwind utility classes mapped from `@theme` (`bg-cream`, `text-ink`, `bg-yellow`, `border-ink`, `font-display`, `font-body`, `rounded-xl`) and `src/styles/colors.ts` / `src/styles/motion.ts` where JS values are needed.
+- **Motion Style (Owner Direction):** Keep animations **bouncy, playful, smooth, and unhurried (pelan & tidak terlalu kencang)**—soft playful springs for micro-interactions (dot hops, sliding `layoutId` pills with inline `style={{ borderRadius }}`), deliberate smooth hover lifts (`~320–340ms` using layered GPU plates like `Button.tsx` instead of abrupt `box-shadow` snaps), and slow, zero-distortion reveals (avoiding `scaleX` squishing or choppy `clip-path` masks), always honoring `<MotionConfig reducedMotion="user">` and `useReducedMotion()`.
 - **Comments:** Only explain non-obvious *why* or edge cases (never `{/* Hero Section */}`).
 
 ## 4. Performance, SEO & Accessibility Baseline

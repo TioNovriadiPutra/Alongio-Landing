@@ -1,0 +1,168 @@
+import type { ReactNode } from "react";
+import { motion } from "motion/react";
+import { Link } from "react-router";
+
+type ButtonProps = {
+  children: ReactNode;
+  href?: string;
+  to?: string;
+  external?: boolean;
+  showArrow?: boolean;
+  className?: string;
+  ariaLabel?: string;
+  onClick?: () => void;
+  type?: "button" | "submit" | "reset";
+};
+
+// Deliberate, silky lift so the warm yellow under-plate visibly reveals on hover.
+const EASE_LIFT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+const TOP_PLATE_VARIANTS = {
+  rest: {
+    x: 0,
+    y: 0,
+    transition: { duration: 0.32, ease: EASE_LIFT },
+  },
+  hover: {
+    x: -2.5,
+    y: -2.5,
+    transition: { duration: 0.34, ease: EASE_LIFT },
+  },
+  tap: {
+    x: 1,
+    y: 1,
+    transition: { duration: 0.12, ease: EASE_LIFT },
+  },
+};
+
+const UNDER_PLATE_VARIANTS = {
+  rest: {
+    x: 0,
+    y: 0,
+    scale: 0.96,
+    opacity: 0,
+    transition: { duration: 0.3, ease: EASE_LIFT },
+  },
+  hover: {
+    x: 3,
+    y: 3,
+    scale: 1,
+    opacity: 1,
+    transition: { duration: 0.34, ease: EASE_LIFT },
+  },
+  tap: {
+    x: 1,
+    y: 1,
+    scale: 0.99,
+    opacity: 1,
+    transition: { duration: 0.12, ease: EASE_LIFT },
+  },
+};
+
+const ARROW_VARIANTS = {
+  rest: {
+    x: 0,
+    y: 0,
+    transition: { duration: 0.32, ease: EASE_LIFT },
+  },
+  hover: {
+    x: 3,
+    y: -2.5,
+    transition: { duration: 0.34, ease: EASE_LIFT },
+  },
+  tap: {
+    x: 1,
+    y: -1,
+    transition: { duration: 0.12, ease: EASE_LIFT },
+  },
+};
+
+const Button = ({
+  children,
+  href,
+  to,
+  external = false,
+  showArrow = false,
+  className = "h-12 px-6 text-button",
+  ariaLabel,
+  onClick,
+  type = "button",
+}: ButtonProps) => {
+  const plateContent = (
+    <>
+      <motion.span
+        aria-hidden="true"
+        variants={UNDER_PLATE_VARIANTS}
+        className="pointer-events-none absolute inset-[1px] rounded-pill bg-yellow"
+      />
+      <motion.span
+        variants={TOP_PLATE_VARIANTS}
+        className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-pill bg-ink font-body font-bold leading-none whitespace-nowrap text-cream ${className}`}
+      >
+        {children}
+        {showArrow && (
+          <motion.span aria-hidden="true" variants={ARROW_VARIANTS} className="inline-block">
+            ↗
+          </motion.span>
+        )}
+      </motion.span>
+    </>
+  );
+
+  if (to) {
+    return (
+      <Link
+        to={to}
+        onClick={onClick}
+        aria-label={ariaLabel}
+        className="relative inline-flex rounded-pill"
+      >
+        <motion.span
+          initial="rest"
+          animate="rest"
+          whileHover="hover"
+          whileTap="tap"
+          className="relative inline-flex"
+        >
+          {plateContent}
+        </motion.span>
+      </Link>
+    );
+  }
+
+  if (href) {
+    return (
+      <motion.a
+        href={href}
+        onClick={onClick}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+        aria-label={ariaLabel}
+        initial="rest"
+        animate="rest"
+        whileHover="hover"
+        whileTap="tap"
+        className="relative inline-flex rounded-pill"
+      >
+        {plateContent}
+      </motion.a>
+    );
+  }
+
+  return (
+    <motion.button
+      type={type}
+      onClick={onClick}
+      aria-label={ariaLabel}
+      initial="rest"
+      animate="rest"
+      whileHover="hover"
+      whileTap="tap"
+      className="relative inline-flex cursor-pointer rounded-pill"
+    >
+      {plateContent}
+    </motion.button>
+  );
+};
+
+export default Button;

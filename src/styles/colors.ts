@@ -1,5 +1,6 @@
 export const colors = {
   cream: "#F8F1E5",
+  creamWarm: "#F3E9D8",
   ink: "#29272B",
   pink: "#E88C9F",
   indigo: "#A6A3E3",

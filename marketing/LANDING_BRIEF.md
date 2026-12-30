@@ -60,14 +60,15 @@ Already curated, optimized, and synced into `public/` and `src/assets/`:
   - `auth-welcome-mascots.json`, `home-shared-space-mascots.json`, `home-personal-space-mascot.json`, `sparks-reveal-celebration.json`, `plus-paywall-hero.json`
 - **Fonts (`src/assets/fonts/`):** `SpaceGrotesk.ttf` + `DMSans.ttf` (with OFL license files)
 
-## 4. Pre-Launch Decisions Needed from Owner
-
-Confirm before writing `src/**`:
-1. **Production Domain:** Final domain (e.g., `alongio.app`) for `canonical`, `og:url`, `og:image`, `robots.txt`, `sitemap.xml`, and Play Console legal URLs.
-2. **Waitlist / Notify CTA:** Pure static *"Coming Soon on Google Play"* badge (zero backend) or email waitlist form?
-3. **Public Support Email & Brand Handles:** Which email address and social handles should appear in Footer, `/privacy`, `/terms`, and `/delete-account`?
+## 4. Pre-Launch Decisions
 
 *Locked decisions:*
-- **Architecture:** Home-heavy flagship landing (`/`) + dedicated static legal pages (`/privacy`, `/terms`, `/delete-account`).
+- **Production Domain:** `https://alongio.id` (for `canonical`, `og:url`, `og:image`, `robots.txt`, `sitemap.xml`, and Google Play Console legal URLs).
+- **Public Legal & Support Emails:** `privacy@alongio.id` (Privacy Policy & Account/Data Deletion) and `support@alongio.id` (Terms of Service & general support).
+- **Architecture:** Home-heavy flagship landing (`/`) + About (`/about`) + dedicated static legal pages (`/privacy`, `/terms`, `/delete-account`).
 - **Language:** English only (`lang="en"`) for global reach.
 - **Pricing Display:** Regional pricing toggle on Alongio Plus — **Global (USD)** (`$2.99/mo · $19.99/yr`) vs **Indonesia (IDR)** (`Rp 15.000/mo · Rp 89.000/yr`), noting final billing follows Google Play / App Store region.
+
+*Remaining owner decisions before public launch:*
+1. **Waitlist / Notify CTA:** Pure static *"Coming Soon on Google Play"* badge (zero backend) or email waitlist form?
+2. **Official Social Handles:** Final Instagram / LinkedIn / TikTok handles to replace `@yourhandle` on `/about` and Footer.
