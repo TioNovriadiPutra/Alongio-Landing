@@ -29,8 +29,16 @@ Thumbs.db
 .env.*
 !.env.example
 
-# Agent skills (local installed assets)
+# Local workspace notes, design drafts & assets
 .agents/
+AGENTS.md
+**/AGENTS.md
+skills-lock.json
+design/
+docs/
+marketing/
+qa/
+social/
 
 # Cache & build artifacts
 *.tsbuildinfo
