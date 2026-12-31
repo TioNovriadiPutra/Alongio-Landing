@@ -150,13 +150,13 @@ const Navbar = () => {
 
   return (
     <header
-      className={`sticky z-50 w-full px-3 transition-[top] duration-200 ease-enter min-[375px]:px-4 md:px-8 lg:px-[72px] ${
-        isScrolled ? "top-3 md:top-3.5 lg:top-4" : "top-4 md:top-5 lg:top-6"
+      className={`pointer-events-none sticky top-0 z-50 w-full px-3 transition-[padding] duration-200 ease-enter min-[375px]:px-4 md:px-8 lg:px-[72px] ${
+        isScrolled ? "pt-3 md:pt-3.5 lg:pt-4" : "pt-4 md:pt-5 lg:pt-6"
       }`}
     >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-pill focus:bg-ink focus:px-4 focus:py-2.5 focus:font-body focus:text-sm focus:font-bold focus:text-cream"
+        className="pointer-events-auto sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-pill focus:bg-ink focus:px-4 focus:py-2.5 focus:font-body focus:text-sm focus:font-bold focus:text-cream"
       >
         Skip to main content
       </a>
@@ -164,7 +164,7 @@ const Navbar = () => {
       <nav
         ref={navRef}
         aria-label="Main navigation"
-        className={`mx-auto flex w-full max-w-[1296px] justify-center rounded-pill border bg-cream-warm transition-[height,border-color] duration-200 ease-enter 2xl:max-w-[1440px] ${
+        className={`pointer-events-auto mx-auto flex w-full max-w-[1296px] justify-center rounded-pill border bg-cream-warm transition-[height,border-color] duration-200 ease-enter 2xl:max-w-[1440px] ${
           isScrolled
             ? "h-[52px] border-ink/15 md:h-[56px] lg:h-[60px]"
             : "h-[56px] border-transparent md:h-[62px] lg:h-[68px]"
@@ -172,7 +172,7 @@ const Navbar = () => {
       >
         <div
           ref={innerRef}
-          className="flex h-full w-full shrink-0 items-center justify-between gap-2 pl-3.5 pr-1.5 min-[375px]:pl-[18px] md:gap-3 md:pl-[22px] md:pr-2 lg:pl-7 lg:pr-2.5 2xl:pl-9"
+          className="flex h-full w-full shrink-0 items-center justify-between gap-2 pl-4 pr-2 min-[375px]:pl-[18px] md:gap-4 md:pl-6 md:pr-2.5 lg:gap-6 lg:pl-7 lg:pr-2.5 2xl:pl-9"
         >
         <div ref={wordmarkRef} className="shrink-0">
           <Link
@@ -200,12 +200,12 @@ const Navbar = () => {
         <ul
           ref={linksRef}
           onMouseLeave={() => setHoveredNavId(null)}
-          className="hidden items-center justify-center md:flex md:gap-0.5 lg:gap-1.5"
+          className="hidden items-center justify-center md:flex md:gap-1 lg:gap-2 xl:gap-1.5"
         >
           {HOME_NAV_LINKS.map((item) => {
             const isActiveRoute = Boolean(item.isRoute && location.pathname === item.href);
             const isHighlighted = highlightedNavId === item.id;
-            const linkClass = `relative inline-flex min-h-[44px] items-center rounded-pill px-2.5 font-body text-[13.5px] font-medium leading-none whitespace-nowrap text-ink lg:px-3.5 lg:text-[15px] ${
+            const linkClass = `relative inline-flex min-h-[44px] items-center rounded-pill px-2.5 font-body text-[13.5px] font-medium leading-none whitespace-nowrap text-ink lg:px-3.5 lg:text-[14.5px] xl:text-[15px] ${
               isActiveRoute ? "font-bold" : ""
             }`;
             const labelContent = (
@@ -221,8 +221,8 @@ const Navbar = () => {
                     className="pointer-events-none absolute inset-0 bg-cream"
                   />
                 )}
-                <span className="relative z-10 lg:hidden">{item.compactLabel}</span>
-                <span className="relative z-10 hidden lg:inline">{item.label}</span>
+                <span className="relative z-10 xl:hidden">{item.compactLabel}</span>
+                <span className="relative z-10 hidden xl:inline">{item.label}</span>
               </>
             );
 
@@ -251,7 +251,7 @@ const Navbar = () => {
           })}
         </ul>
 
-        <div ref={actionsRef} className="flex shrink-0 items-center gap-1.5 md:gap-2">
+        <div ref={actionsRef} className="flex shrink-0 items-center gap-1.5 min-[375px]:gap-2">
           <motion.div
             whileHover={{ y: -1 }}
             whileTap={{ scale: 0.96 }}
@@ -283,8 +283,8 @@ const Navbar = () => {
                 : "h-[44px] px-3 text-[12px] min-[375px]:px-3.5 min-[375px]:text-[12.5px] md:h-[44px] md:px-4 md:text-[13px] lg:h-[48px] lg:px-[22px] lg:text-[14px]"
             }`}
           >
-            <span className="lg:hidden">{SITE_LAUNCH_CONFIG.navCtaLabelCompact}</span>
-            <span className="hidden lg:inline">{SITE_LAUNCH_CONFIG.navCtaLabelDesktop}</span>
+            <span className="xl:hidden">{SITE_LAUNCH_CONFIG.navCtaLabelCompact}</span>
+            <span className="hidden xl:inline">{SITE_LAUNCH_CONFIG.navCtaLabelDesktop}</span>
           </Button>
         </div>
         </div>

@@ -8,6 +8,10 @@ type ButtonProps = {
   to?: string;
   external?: boolean;
   showArrow?: boolean;
+  arrowSymbol?: "↗" | "↓";
+  variant?: "primary" | "secondary";
+  persistentPlate?: boolean;
+  wrapperClassName?: string;
   className?: string;
   ariaLabel?: string;
   onClick?: () => void;
@@ -59,7 +63,31 @@ const UNDER_PLATE_VARIANTS = {
   },
 };
 
-const ARROW_VARIANTS = {
+const PERSISTENT_PLATE_VARIANTS = {
+  rest: {
+    x: 4,
+    y: 5,
+    scale: 1,
+    opacity: 1,
+    transition: { duration: 0.3, ease: EASE_LIFT },
+  },
+  hover: {
+    x: 5.5,
+    y: 6.5,
+    scale: 1,
+    opacity: 1,
+    transition: { duration: 0.34, ease: EASE_LIFT },
+  },
+  tap: {
+    x: 2,
+    y: 2,
+    scale: 0.99,
+    opacity: 1,
+    transition: { duration: 0.12, ease: EASE_LIFT },
+  },
+};
+
+const ARROW_DIAGONAL_VARIANTS = {
   rest: {
     x: 0,
     y: 0,
@@ -77,32 +105,60 @@ const ARROW_VARIANTS = {
   },
 };
 
+const ARROW_DOWN_VARIANTS = {
+  rest: {
+    y: 0,
+    transition: { duration: 0.32, ease: EASE_LIFT },
+  },
+  hover: {
+    y: 3,
+    transition: { duration: 0.34, ease: EASE_LIFT },
+  },
+  tap: {
+    y: 1,
+    transition: { duration: 0.12, ease: EASE_LIFT },
+  },
+};
+
 const Button = ({
   children,
   href,
   to,
   external = false,
   showArrow = false,
+  arrowSymbol = "↗",
+  variant = "primary",
+  persistentPlate = false,
+  wrapperClassName = "",
   className = "h-12 px-6 text-button",
   ariaLabel,
   onClick,
   type = "button",
 }: ButtonProps) => {
+  const isSecondary = variant === "secondary";
+  const surfaceClass = isSecondary
+    ? "border-[1.5px] border-ink bg-cream-warm text-ink"
+    : "bg-ink text-cream";
+  const arrowVariants =
+    arrowSymbol === "↓" ? ARROW_DOWN_VARIANTS : ARROW_DIAGONAL_VARIANTS;
+
   const plateContent = (
     <>
-      <motion.span
-        aria-hidden="true"
-        variants={UNDER_PLATE_VARIANTS}
-        className="pointer-events-none absolute inset-[1px] rounded-pill bg-yellow"
-      />
+      {!isSecondary && (
+        <motion.span
+          aria-hidden="true"
+          variants={persistentPlate ? PERSISTENT_PLATE_VARIANTS : UNDER_PLATE_VARIANTS}
+          className="pointer-events-none absolute inset-[1px] rounded-pill bg-yellow"
+        />
+      )}
       <motion.span
         variants={TOP_PLATE_VARIANTS}
-        className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-pill bg-ink font-body font-bold leading-none whitespace-nowrap text-cream ${className}`}
+        className={`relative z-10 inline-flex w-full items-center justify-center gap-1.5 rounded-pill font-body font-bold leading-none whitespace-nowrap ${surfaceClass} ${className}`}
       >
         {children}
         {showArrow && (
-          <motion.span aria-hidden="true" variants={ARROW_VARIANTS} className="inline-block">
-            ↗
+          <motion.span aria-hidden="true" variants={arrowVariants} className="inline-block">
+            {arrowSymbol}
           </motion.span>
         )}
       </motion.span>
@@ -115,14 +171,14 @@ const Button = ({
         to={to}
         onClick={onClick}
         aria-label={ariaLabel}
-        className="relative inline-flex rounded-pill"
+        className={`relative inline-flex rounded-pill ${wrapperClassName}`}
       >
         <motion.span
           initial="rest"
           animate="rest"
           whileHover="hover"
           whileTap="tap"
-          className="relative inline-flex"
+          className="relative inline-flex w-full"
         >
           {plateContent}
         </motion.span>
@@ -142,7 +198,7 @@ const Button = ({
         animate="rest"
         whileHover="hover"
         whileTap="tap"
-        className="relative inline-flex rounded-pill"
+        className={`relative inline-flex rounded-pill ${wrapperClassName}`}
       >
         {plateContent}
       </motion.a>
@@ -158,7 +214,7 @@ const Button = ({
       animate="rest"
       whileHover="hover"
       whileTap="tap"
-      className="relative inline-flex cursor-pointer rounded-pill"
+      className={`relative inline-flex cursor-pointer rounded-pill ${wrapperClassName}`}
     >
       {plateContent}
     </motion.button>
