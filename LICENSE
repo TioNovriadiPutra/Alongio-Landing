@@ -1,0 +1,18 @@
+Copyright (c) 2026 Tio Novriadi Putra / Alongio. All rights reserved.
+
+This repository contains the official website, brand identity, copy, geometric
+mascots, and visual assets for Alongio (https://alongio.id).
+
+You may view this repository for personal reference or portfolio review. You may
+not copy, modify, redistribute, republish, or use any part of the source code,
+copy, brand marks, illustrations, or app screenshots for commercial or
+non-commercial projects without prior written permission from the copyright
+holder.
+
+Third-Party Fonts & Dependencies:
+- Space Grotesk and DM Sans fonts in `src/assets/fonts/` remain licensed under
+  the SIL Open Font License 1.1 (see the bundled `*-OFL.txt` files).
+- Open-source packages declared in `package.json` remain governed by their
+  respective licenses.
+
+Contact: support@alongio.id
