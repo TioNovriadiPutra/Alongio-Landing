@@ -7,10 +7,12 @@ type ButtonProps = {
   href?: string;
   to?: string;
   external?: boolean;
+  rel?: string;
   showArrow?: boolean;
   arrowSymbol?: "↗" | "↓";
-  variant?: "primary" | "secondary" | "accent";
+  variant?: "primary" | "secondary" | "accent" | "pink" | "cream" | "dark-outline";
   persistentPlate?: boolean;
+  plateClassName?: string;
   wrapperClassName?: string;
   className?: string;
   ariaLabel?: string;
@@ -125,10 +127,12 @@ const Button = ({
   href,
   to,
   external = false,
+  rel,
   showArrow = false,
   arrowSymbol = "↗",
   variant = "primary",
   persistentPlate = false,
+  plateClassName,
   wrapperClassName = "",
   className = "h-12 px-6 text-button",
   ariaLabel,
@@ -137,18 +141,29 @@ const Button = ({
 }: ButtonProps) => {
   const isSecondary = variant === "secondary";
   const isAccent = variant === "accent";
+  const isPink = variant === "pink";
+  const isCream = variant === "cream";
+  const isDarkOutline = variant === "dark-outline";
   const surfaceClass = isSecondary
     ? "border-[1.5px] border-ink bg-cream-warm text-ink"
-    : isAccent
-      ? "bg-yellow text-ink"
-      : "bg-ink text-cream";
-  const underPlateClass = isAccent ? "bg-cream" : "bg-yellow";
+    : isDarkOutline
+      ? "border-[1.5px] border-cream bg-ink text-cream"
+      : isAccent
+        ? "bg-yellow text-ink"
+        : isPink
+          ? "bg-pink text-ink"
+          : isCream
+            ? "bg-cream text-ink"
+            : "bg-ink text-cream";
+  const underPlateClass =
+    plateClassName ??
+    (isAccent ? "bg-cream" : isPink || isCream ? "bg-ink" : "bg-yellow");
   const arrowVariants =
     arrowSymbol === "↓" ? ARROW_DOWN_VARIANTS : ARROW_DIAGONAL_VARIANTS;
 
   const plateContent = (
     <>
-      {!isSecondary && (
+      {!isSecondary && !isDarkOutline && (
         <motion.span
           aria-hidden="true"
           variants={persistentPlate ? PERSISTENT_PLATE_VARIANTS : UNDER_PLATE_VARIANTS}
@@ -196,7 +211,7 @@ const Button = ({
         href={href}
         onClick={onClick}
         target={external ? "_blank" : undefined}
-        rel={external ? "noopener noreferrer" : undefined}
+        rel={rel ?? (external ? "noopener noreferrer" : undefined)}
         aria-label={ariaLabel}
         initial="rest"
         animate="rest"
