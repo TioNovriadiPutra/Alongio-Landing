@@ -1,27 +1,20 @@
 import { useEffect } from "react";
-import {
-  AlongioPlusSection,
-  EcosystemLoopSection,
-  FaqSection,
-  FooterSection,
-  HeartDiarySection,
-  HeroSection,
-  LittleSparksSection,
-  ThoughtfulAiSection,
-  TinyPlannerSection,
-  TwoModesSection,
-} from "../components/custom";
+import AlongioPlusSection from "../components/custom/AlongioPlusSection";
+import EcosystemLoopSection from "../components/custom/EcosystemLoopSection";
+import FaqSection from "../components/custom/FaqSection";
+import FooterSection from "../components/custom/FooterSection";
+import HeartDiarySection from "../components/custom/HeartDiarySection";
+import HeroSection from "../components/custom/HeroSection";
+import LittleSparksSection from "../components/custom/LittleSparksSection";
+import ThoughtfulAiSection from "../components/custom/ThoughtfulAiSection";
+import TinyPlannerSection from "../components/custom/TinyPlannerSection";
+import TwoModesSection from "../components/custom/TwoModesSection";
 import { Navbar } from "../components/shared";
-import { applyPageSeo } from "../utils";
+import { applyPageSeo, HOME_SEO_CONFIG } from "../utils";
 
 const Home = () => {
   useEffect(() => {
-    applyPageSeo({
-      title: "Alongio — Personal & Couple Planner, Diary & Daily Sparks",
-      description:
-        "Alongio is a calm personal and couple companion app for shared routines, private mood diaries, and daily sparks. Built by Tio Novriadi Putra.",
-      path: "/",
-    });
+    applyPageSeo(HOME_SEO_CONFIG);
   }, []);
 
   return (

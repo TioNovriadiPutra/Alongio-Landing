@@ -1,61 +1,14 @@
 import { useEffect } from "react";
-import {
-  PrivacyClosingFooterSection,
-  PrivacyCommitmentsSection,
-  PrivacyDocumentSection,
-  PrivacyHeroSection,
-} from "../components/custom";
+import PrivacyClosingFooterSection from "../components/custom/PrivacyClosingFooterSection";
+import PrivacyCommitmentsSection from "../components/custom/PrivacyCommitmentsSection";
+import PrivacyDocumentSection from "../components/custom/PrivacyDocumentSection";
+import PrivacyHeroSection from "../components/custom/PrivacyHeroSection";
 import { Navbar } from "../components/shared";
-import { applyPageSeo, SITE_ORIGIN } from "../utils";
-
-const PRIVACY_SEO_JSON_LD = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": `${SITE_ORIGIN}/privacy#webpage`,
-      url: `${SITE_ORIGIN}/privacy`,
-      name: "Privacy Policy — Alongio",
-      description:
-        "Plain-English Privacy Policy for Alongio: how Personal and Couple modes stay separate, opt-in AI controls, data partners, and account deletion.",
-      inLanguage: "en",
-      dateModified: "2026-12-30",
-      isPartOf: {
-        "@id": `${SITE_ORIGIN}/#website`,
-      },
-      publisher: {
-        "@id": `${SITE_ORIGIN}/#organization`,
-      },
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${SITE_ORIGIN}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Privacy Policy",
-          item: `${SITE_ORIGIN}/privacy`,
-        },
-      ],
-    },
-  ],
-};
+import { applyPageSeo, PRIVACY_SEO_CONFIG } from "../utils";
 
 const PrivacyPolicy = () => {
   useEffect(() => {
-    applyPageSeo({
-      title: "Privacy Policy — Alongio",
-      description:
-        "Plain-English Privacy Policy for Alongio: how Personal and Couple modes stay separate, opt-in AI controls, data partners, and account deletion.",
-      path: "/privacy",
-      jsonLd: PRIVACY_SEO_JSON_LD,
-    });
+    applyPageSeo(PRIVACY_SEO_CONFIG);
   }, []);
 
   return (

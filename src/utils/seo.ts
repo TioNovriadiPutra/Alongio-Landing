@@ -1,14 +1,6 @@
-export const SITE_ORIGIN = "https://alongio.id";
+import { SITE_ORIGIN, type PageSeoConfig } from "./routeSeoData";
 
-export type PageSeoConfig = {
-  title: string;
-  description: string;
-  path: string;
-  ogType?: "website" | "profile";
-  ogImage?: string;
-  ogImageAlt?: string;
-  jsonLd?: Record<string, unknown>;
-};
+export { SITE_ORIGIN, type PageSeoConfig };
 
 const ROUTE_JSON_LD_ATTR = "data-route-seo";
 

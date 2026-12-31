@@ -1,77 +1,15 @@
 import { useEffect } from "react";
-import {
-  AboutClosingFooterSection,
-  AboutFounderLetterSection,
-  AboutHeroSection,
-  AboutPrinciplesSection,
-  AboutSocialHubSection,
-} from "../components/custom";
+import AboutClosingFooterSection from "../components/custom/AboutClosingFooterSection";
+import AboutFounderLetterSection from "../components/custom/AboutFounderLetterSection";
+import AboutHeroSection from "../components/custom/AboutHeroSection";
+import AboutPrinciplesSection from "../components/custom/AboutPrinciplesSection";
+import AboutSocialHubSection from "../components/custom/AboutSocialHubSection";
 import { Navbar } from "../components/shared";
-import { FOUNDER_SOCIAL_CONFIG } from "../interfaces";
-import { applyPageSeo, SITE_ORIGIN } from "../utils";
-
-const ABOUT_SEO_JSON_LD = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ProfilePage",
-      "@id": `${SITE_ORIGIN}/about#profile`,
-      url: `${SITE_ORIGIN}/about`,
-      name: "About Alongio — Built by Tio Novriadi Putra",
-      description:
-        "Meet Tio Novriadi Putra, frontend engineer (3+ years) and founder of Alongio, building psychology-aware AI and calm mobile apps.",
-      mainEntity: {
-        "@type": "Person",
-        "@id": `${SITE_ORIGIN}/about#founder`,
-        name: "Tio Novriadi Putra",
-        url: `${SITE_ORIGIN}/about`,
-        image: `${SITE_ORIGIN}/og-about.png`,
-        jobTitle: "Founder of Alongio & Frontend Engineer",
-        description:
-          "Frontend engineer with 3+ years of experience and founder of Alongio, building psychology-aware AI and calm mobile experiences for everyday well-being.",
-        worksFor: {
-          "@id": `${SITE_ORIGIN}/#organization`,
-        },
-        sameAs: [
-          FOUNDER_SOCIAL_CONFIG.linkedinUrl,
-          FOUNDER_SOCIAL_CONFIG.instagramUrl,
-          "https://github.com/TioNovriadiPutra",
-        ],
-      },
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${SITE_ORIGIN}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "About & Founder",
-          item: `${SITE_ORIGIN}/about`,
-        },
-      ],
-    },
-  ],
-};
+import { ABOUT_SEO_CONFIG, applyPageSeo } from "../utils";
 
 const About = () => {
   useEffect(() => {
-    applyPageSeo({
-      title: "About Alongio — Tio Novriadi Putra, Founder & Frontend Engineer",
-      description:
-        "Why Tio Novriadi Putra (frontend engineer with 3+ years of experience) built Alongio for calmer routines, private diaries, and human-first AI.",
-      path: "/about",
-      ogType: "profile",
-      ogImage: `${SITE_ORIGIN}/og-about.png`,
-      ogImageAlt:
-        "Tio Novriadi Putra — Founder of Alongio & Frontend Engineer portrait and story card",
-      jsonLd: ABOUT_SEO_JSON_LD,
-    });
+    applyPageSeo(ABOUT_SEO_CONFIG);
   }, []);
 
   return (
