@@ -1,4 +1,42 @@
 export type {
+  AboutClosingContent,
+  AboutFounderLetterContent,
+  AboutHeroContent,
+  AboutPrincipleItem,
+  AboutPrinciplesContent,
+  AboutSocialCardItem,
+  AboutSocialHubContent,
+  FounderSocialConfig,
+} from "./aboutInterface";
+export {
+  ABOUT_CLOSING_CONTENT,
+  ABOUT_FOOTER_LINKS,
+  ABOUT_FOUNDER_LETTER_CONTENT,
+  ABOUT_HERO_CONTENT,
+  ABOUT_PRINCIPLES_CONTENT,
+  ABOUT_SOCIAL_HUB_CONTENT,
+  FOUNDER_SOCIAL_CONFIG,
+} from "./aboutInterface";
+export type {
+  DeleteCalloutBlock,
+  DeleteClosingContent,
+  DeleteDataColumn,
+  DeleteHeroContent,
+  DeleteMetaPill,
+  DeleteSectionItem,
+  DeleteSidebarContent,
+  DeleteStepItem,
+  DeleteStepsContent,
+} from "./deleteAccountInterface";
+export {
+  DELETE_CLOSING_CONTENT,
+  DELETE_HERO_CONTENT,
+  DELETE_REQUEST_MAILTO_HREF,
+  DELETE_SECTIONS,
+  DELETE_SIDEBAR_CONTENT,
+  DELETE_STEPS_CONTENT,
+} from "./deleteAccountInterface";
+export type {
   DiaryVisibilityKey,
   EcosystemLoopStep,
   FaqItem,
@@ -45,3 +83,45 @@ export {
   PLUS_PLAN_FEATURES,
   PLUS_SPARK_MAGIC_LIMIT,
 } from "./plusInterface";
+export type {
+  PrivacyBulletItem,
+  PrivacyCalloutBlock,
+  PrivacyClosingContent,
+  PrivacyCommitmentCard,
+  PrivacyCommitmentsContent,
+  PrivacyHeroContent,
+  PrivacyMetaPill,
+  PrivacyPartnerItem,
+  PrivacySectionItem,
+  PrivacySidebarContent,
+  PrivacyVisibilityColumn,
+} from "./privacyInterface";
+export {
+  LEGAL_FOOTER_LINKS,
+  PRIVACY_CLOSING_CONTENT,
+  PRIVACY_COMMITMENTS_CONTENT,
+  PRIVACY_CONTACT_EMAIL,
+  PRIVACY_HERO_CONTENT,
+  PRIVACY_SECTIONS,
+  PRIVACY_SIDEBAR_CONTENT,
+} from "./privacyInterface";
+export type {
+  TermsBulletItem,
+  TermsCalloutBlock,
+  TermsClosingContent,
+  TermsHeroContent,
+  TermsMetaPill,
+  TermsPlanColumn,
+  TermsSectionItem,
+  TermsSidebarContent,
+  TermsSummaryCard,
+  TermsSummaryContent,
+} from "./termsInterface";
+export {
+  SUPPORT_CONTACT_EMAIL,
+  TERMS_CLOSING_CONTENT,
+  TERMS_HERO_CONTENT,
+  TERMS_SECTIONS,
+  TERMS_SIDEBAR_CONTENT,
+  TERMS_SUMMARY_CONTENT,
+} from "./termsInterface";

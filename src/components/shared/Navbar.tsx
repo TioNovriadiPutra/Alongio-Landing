@@ -263,12 +263,12 @@ const Navbar = () => {
             className="md:hidden"
           >
             <Link
-              to="/about"
+              to={!isHome ? "/" : "/about"}
               className={`inline-flex items-center justify-center rounded-pill bg-cream px-2.5 font-body text-[12.5px] font-bold leading-none text-ink transition-colors duration-200 ease-enter hover:bg-yellow min-[375px]:px-3.5 ${
                 isScrolled ? "h-[40px]" : "h-[44px]"
               }`}
             >
-              About
+              {!isHome ? "← Home" : "About"}
             </Link>
           </motion.div>
 

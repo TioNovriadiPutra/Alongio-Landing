@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import {
   AlongioPlusSection,
   EcosystemLoopSection,
@@ -11,8 +12,18 @@ import {
   TwoModesSection,
 } from "../components/custom";
 import { Navbar } from "../components/shared";
+import { applyPageSeo } from "../utils";
 
 const Home = () => {
+  useEffect(() => {
+    applyPageSeo({
+      title: "Alongio — Personal & Couple Planner, Diary & Daily Sparks",
+      description:
+        "Alongio is a calm personal and couple companion app for shared routines, private mood diaries, and daily sparks. Built by Tio Novriadi Putra.",
+      path: "/",
+    });
+  }, []);
+
   return (
     <div className="relative min-h-screen overflow-x-clip bg-cream font-body text-ink">
       <div
