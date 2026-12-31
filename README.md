@@ -16,7 +16,7 @@
 <p>
   <img src="https://img.shields.io/badge/Website-alongio.id-29272B?style=for-the-badge&labelColor=29272B&color=A6A3E3" alt="Website alongio.id" />
   <img src="https://img.shields.io/badge/App_Launch-Early_January-29272B?style=for-the-badge&labelColor=29272B&color=F3D36B" alt="Launching Early January" />
-  <img src="https://img.shields.io/badge/Home_Page-10_Sections_Complete-29272B?style=for-the-badge&labelColor=29272B&color=A1C5A1" alt="Home Page 10 Sections Complete" />
+  <img src="https://img.shields.io/badge/Pages-All_5_Routes_Complete-29272B?style=for-the-badge&labelColor=29272B&color=A1C5A1" alt="All 5 Routes Complete" />
   <img src="https://img.shields.io/badge/Responsive-320px_to_1920px-29272B?style=for-the-badge&labelColor=29272B&color=E88C9F" alt="Responsive 320px to 1920px" />
   <img src="https://img.shields.io/badge/Brand-Romantic_Playful_Geometric-29272B?style=for-the-badge&labelColor=29272B&color=DDD5F3" alt="Romantic Playful Geometric" />
 </p>
@@ -102,6 +102,8 @@ This landing page is designed to feel alive without overwhelming the reader:
 - **Regional Currency Switcher (`USD ↔ IDR`):** Automatically adapts to Indonesian visitors via local timezone/locale (no third-party tracking) while letting anyone switch manually between Global (`$2.99/mo · $19.99/yr`) and Indonesia (`Rp 15.000/mo · Rp 89.000/yr`) — updating both the pricing copy and the phone paywall preview in sync.
 - **Tactile Micro-Interactions:** Interactive Personal/Couple cards, Diary visibility switcher, Locked Reveal highlight toggle, Spark Magic idea chips (`< 1 hr`, `Low-key`, `Free / Low`), and smooth WAI-ARIA FAQ accordion.
 - **Calm, Accessible Motion:** Choreographed viewport reveals, playful hover lifts, and custom geometric SVG mascots that respect `prefers-reduced-motion` across all browsers.
+- **Scroll-Spy Legal Reader & One-Tap Deletion Email:** Dedicated `/privacy`, `/terms`, and `/delete-account` pages feature a sticky scroll-tracking Table of Contents, inline cross-links, and a pre-filled verified account deletion email template.
+- **Crawler-Ready Per-Route SEO & Lazy Routing:** Build-time per-route static HTML (`dist/*/index.html`) delivers unique `<title>`, `canonical`, Open Graph previews (`og-image.png` & `og-about.png`), and clean JSON-LD to search and social crawlers, paired with `React.lazy` route splitting and cookie-less Vercel Web Analytics.
 
 ---
 
@@ -110,10 +112,10 @@ This landing page is designed to feel alive without overwhelming the reader:
 | Route | Purpose | Status |
 | :--- | :--- | :---: |
 | **`/`** | Flagship 10-section Home landing page &amp; interactive brand showcase | **Complete** |
-| **`/about`** | The story behind Alongio and its indie maker | Planned Next |
-| **`/privacy`** | Plain-English Privacy Policy (Google Play Console ready) | Planned Next |
-| **`/terms`** | Terms of Service &amp; subscription guidelines | Planned Next |
-| **`/delete-account`** | Account &amp; Data Deletion guide (Google Play Data Safety ready) | Planned Next |
+| **`/about`** | Founder story, 3 quiet building promises, and social hub (`Tio Novriadi Putra`) | **Complete** |
+| **`/privacy`** | 10-section plain-English Privacy Policy with scroll-spy TOC (Google Play Console ready) | **Complete** |
+| **`/terms`** | 10-section Terms of Service, *One Plan for Two* billing rules &amp; AI boundaries | **Complete** |
+| **`/delete-account`** | 3-step Account &amp; Data Deletion guide with pre-filled request card (Google Play Data Safety ready) | **Complete** |
 
 ---
 
@@ -153,7 +155,7 @@ npm install
 npm run dev
 ```
 
-Built with React, TypeScript, Vite, Tailwind CSS, Motion, and React Router.
+Built with React, TypeScript, Vite, Tailwind CSS, Motion, React Router, and Vercel Web Analytics.
 
 </details>
 
