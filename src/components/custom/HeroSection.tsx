@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import homeCoupleScreen from "../../assets/images/home-couple.webp";
 import { HERO_MODULE_TAGS, SITE_LAUNCH_CONFIG } from "../../interfaces";
+import { showToast } from "../../utils";
 import { Button, PairedMascots, PhoneMockup } from "../shared";
 
 const EASE_CALM: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -43,7 +44,10 @@ const HeroSection = () => {
   const prefersReducedMotion = useReducedMotion();
 
   const isExternalCta = SITE_LAUNCH_CONFIG.googlePlayUrl !== null;
-  const primaryHref = SITE_LAUNCH_CONFIG.googlePlayUrl ?? "#download";
+  const primaryHref = SITE_LAUNCH_CONFIG.googlePlayUrl ?? undefined;
+  const handlePreLaunchCta = () => {
+    showToast(SITE_LAUNCH_CONFIG.preLaunchToastMessage);
+  };
 
   const smooth = (delay: number, duration = 0.72) =>
     prefersReducedMotion
@@ -123,6 +127,7 @@ const HeroSection = () => {
               <Button
                 href={primaryHref}
                 external={isExternalCta}
+                onClick={isExternalCta ? undefined : handlePreLaunchCta}
                 showArrow
                 persistentPlate
                 wrapperClassName="w-full sm:w-auto"
@@ -202,9 +207,9 @@ const HeroSection = () => {
             transition={smooth(0.98, 0.65)}
             className="mt-3.5 font-body text-[12.5px] font-medium leading-[18px] text-muted md:mt-[18px] md:text-[13.5px] md:leading-[19px] lg:mt-5 lg:text-[14px]"
           >
-            <span className="sm:hidden">Works solo too · Private by default · Opt-in AI</span>
+            <span className="sm:hidden">Works solo too · Private by default · Optional AI</span>
             <span className="hidden sm:inline">
-              Works fully solo · Private by default · Opt-in AI · Free to start
+              Works fully solo · Private by default · Optional AI · Free to start
             </span>
           </motion.p>
         </div>

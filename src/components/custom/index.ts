@@ -1,3 +1,7 @@
+export { default as AlongioPlusSection } from "./AlongioPlusSection";
+export { default as EcosystemLoopSection } from "./EcosystemLoopSection";
+export { default as FaqSection } from "./FaqSection";
+export { default as FooterSection } from "./FooterSection";
 export { default as HeartDiarySection } from "./HeartDiarySection";
 export { default as HeroSection } from "./HeroSection";
 export { default as LittleSparksSection } from "./LittleSparksSection";

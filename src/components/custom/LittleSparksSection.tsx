@@ -152,8 +152,8 @@ const LittleSparksSection = () => {
               </p>
 
               <h3 className="mt-1.5 font-display text-[17.5px] font-bold leading-[22px] text-ink md:mt-2 md:text-[18.5px] md:leading-[23px] xl:text-[20px] xl:leading-[25px]">
-                <span className="sm:hidden">Pick Together &amp; 7 themed decks.</span>
-                <span className="hidden sm:inline">Pick Together voting &amp; 7 themed decks.</span>
+                <span className="sm:hidden">Pick Together &amp; 10 card decks.</span>
+                <span className="hidden sm:inline">Pick Together voting &amp; 10 card decks.</span>
               </h3>
 
               <ul

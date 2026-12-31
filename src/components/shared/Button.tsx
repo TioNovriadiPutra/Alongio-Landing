@@ -9,7 +9,7 @@ type ButtonProps = {
   external?: boolean;
   showArrow?: boolean;
   arrowSymbol?: "↗" | "↓";
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "accent";
   persistentPlate?: boolean;
   wrapperClassName?: string;
   className?: string;
@@ -136,9 +136,13 @@ const Button = ({
   type = "button",
 }: ButtonProps) => {
   const isSecondary = variant === "secondary";
+  const isAccent = variant === "accent";
   const surfaceClass = isSecondary
     ? "border-[1.5px] border-ink bg-cream-warm text-ink"
-    : "bg-ink text-cream";
+    : isAccent
+      ? "bg-yellow text-ink"
+      : "bg-ink text-cream";
+  const underPlateClass = isAccent ? "bg-cream" : "bg-yellow";
   const arrowVariants =
     arrowSymbol === "↓" ? ARROW_DOWN_VARIANTS : ARROW_DIAGONAL_VARIANTS;
 
@@ -148,7 +152,7 @@ const Button = ({
         <motion.span
           aria-hidden="true"
           variants={persistentPlate ? PERSISTENT_PLATE_VARIANTS : UNDER_PLATE_VARIANTS}
-          className="pointer-events-none absolute inset-[1px] rounded-pill bg-yellow"
+          className={`pointer-events-none absolute inset-[1px] rounded-pill ${underPlateClass}`}
         />
       )}
       <motion.span

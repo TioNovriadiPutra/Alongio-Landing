@@ -21,6 +21,7 @@ export type SiteLaunchConfig = {
   heroBadgeDesktop: string;
   heroBadgeCompact: string;
   heroPrimaryCtaLabel: string;
+  preLaunchToastMessage: string;
 };
 
 // Single launch-switch config: set googlePlayUrl and swap labels when Google Play goes live.
@@ -31,6 +32,8 @@ export const SITE_LAUNCH_CONFIG: SiteLaunchConfig = {
   heroBadgeDesktop: "Coming soon to Google Play · Solo & Couple App",
   heroBadgeCompact: "Coming soon · Google Play",
   heroPrimaryCtaLabel: "Coming soon on Google Play",
+  preLaunchToastMessage:
+    "Alongio is launching on Google Play in early January. See you soon!",
 };
 
 export const HOME_NAV_LINKS: readonly NavLinkItem[] = [
@@ -105,6 +108,31 @@ export type SparkMagicPreset = {
   label: string;
   idea: string;
   surfaceClass: string;
+};
+
+export type EcosystemLoopStep = {
+  id: "dream" | "plan" | "keep";
+  tagFull: string;
+  tagTablet: string;
+  title: string;
+  descriptionDesktop: string;
+  descriptionTablet: string;
+  descriptionMobile: string;
+  surfaceClass: string;
+};
+
+export type FaqItem = {
+  id: string;
+  question: string;
+  answer: string;
+};
+
+export type FooterLinkItem = {
+  id: string;
+  labelDesktop: string;
+  labelTablet: string;
+  labelMobile: string;
+  to: string;
 };
 
 export const HERO_MODULE_TAGS: readonly HeroModuleTag[] = [
@@ -232,7 +260,7 @@ export const LITTLE_SPARKS_DECKS: readonly SparkDeckChip[] = [
   { id: "night-call", label: "Night Call", surfaceClass: "bg-lavender" },
   { id: "deep-talk", label: "Deep Talk", surfaceClass: "bg-yellow" },
   { id: "gentle-healing", label: "Gentle Healing", surfaceClass: "bg-pink" },
-  { id: "more-decks", label: "+4 more", surfaceClass: "bg-green" },
+  { id: "more-decks", label: "+7 more", surfaceClass: "bg-green" },
 ];
 
 export const THOUGHTFUL_AI_PILLARS: readonly ThoughtfulAiPillar[] = [
@@ -252,7 +280,7 @@ export const THOUGHTFUL_AI_PILLARS: readonly ThoughtfulAiPillar[] = [
   },
   {
     id: "privacy",
-    title: "Always opt-in, private moods stay yours",
+    title: "Always optional, private moods stay yours",
     description:
       "Private diary pages and daily moods are never revealed to your partner. Toggle Spark personalization off anytime in Settings.",
     badgeSurfaceClass: "bg-green",
@@ -262,7 +290,7 @@ export const THOUGHTFUL_AI_PILLARS: readonly ThoughtfulAiPillar[] = [
 export const SPARK_MAGIC_PRESETS: readonly SparkMagicPreset[] = [
   {
     id: "time",
-    label: "30 min",
+    label: "< 1 hr",
     idea: '→  "Phone-free tea & walk"',
     surfaceClass: "bg-yellow",
   },
@@ -274,8 +302,114 @@ export const SPARK_MAGIC_PRESETS: readonly SparkMagicPreset[] = [
   },
   {
     id: "budget",
-    label: "Free",
+    label: "Free / Low",
     idea: '→  "Golden-hour neighborhood stroll"',
     surfaceClass: "bg-pink",
+  },
+];
+
+export const ECOSYSTEM_LOOP_STEPS: readonly EcosystemLoopStep[] = [
+  {
+    id: "dream",
+    tagFull: "Step 1 · Little Sparks",
+    tagTablet: "Step 1 · Sparks",
+    title: "Dream it up.",
+    descriptionDesktop:
+      "Save a cozy date or solo wish in your Spark List, or vote on three ideas with Pick Together.",
+    descriptionTablet:
+      "Save a cozy date or solo wish in your Spark List, or vote with Pick Together.",
+    descriptionMobile:
+      "Save a cozy wish or vote on 3 ideas with Pick Together.",
+    surfaceClass: "bg-green",
+  },
+  {
+    id: "plan",
+    tagFull: "Step 2 · Tiny Planner",
+    tagTablet: "Step 2 · Planner",
+    title: "Plan in 1 tap.",
+    descriptionDesktop:
+      "Send your picked spark straight to Tiny Planner with a date, time, and gentle reminder.",
+    descriptionTablet:
+      "Send your picked spark straight to Tiny Planner with a date and gentle reminder.",
+    descriptionMobile:
+      "Send your picked spark straight to Tiny Planner with a reminder.",
+    surfaceClass: "bg-yellow",
+  },
+  {
+    id: "keep",
+    tagFull: "Step 3 · Heart Diary",
+    tagTablet: "Step 3 · Diary",
+    title: "Keep forever.",
+    descriptionDesktop:
+      "Turn that finished day into a framed photo memory and mood stamp in Heart Diary.",
+    descriptionTablet:
+      "Turn that finished day into a framed photo memory and mood stamp in Heart Diary.",
+    descriptionMobile:
+      "Turn that day into a framed photo memory and mood stamp.",
+    surfaceClass: "bg-pink",
+  },
+];
+
+export const FAQ_ITEMS: readonly FaqItem[] = [
+  {
+    id: "solo-mode",
+    question: "Can I use Alongio without a partner?",
+    answer:
+      "Yes. Personal Mode gives you the full Tiny Planner, private Heart Diary with daily mood stamps, and solo Little Sparks. If you connect with a partner later, your personal items stay private unless you choose to share them.",
+  },
+  {
+    id: "gentle-ai",
+    question: "How does Alongio’s AI use my moods, and can I turn it off?",
+    answer:
+      "Alongio uses your recent moods and week’s pace privately to soften Daily Spark prompts and suggest realistic Spark Magic ideas. Your partner never sees your private moods, and you can turn Spark personalization off anytime in Settings.",
+  },
+  {
+    id: "private-diary",
+    question: "Does my partner see my private diary or daily mood?",
+    answer:
+      "Never. Your personal diary entries, daily mood check-ins, solo tasks, and personal sparks stay private by default. Your partner only sees items you explicitly mark as Shared.",
+  },
+  {
+    id: "one-plan-for-two",
+    question: 'How does "One Plan for Two" work on Alongio Plus?',
+    answer:
+      "One Alongio Plus subscription unlocks Plus for both connected partners, so you never have to pay twice. The yearly plan starts with a 7-day free trial, and final pricing follows your local Google Play or App Store billing.",
+  },
+  {
+    id: "launch-timing",
+    question: "When is Alongio launching on Google Play and iOS?",
+    answer:
+      "Android is up first and currently going through Google Play verification. Once Android launches, iOS is next on our roadmap.",
+  },
+];
+
+export const FOOTER_LINKS: readonly FooterLinkItem[] = [
+  {
+    id: "about",
+    labelDesktop: "About",
+    labelTablet: "About",
+    labelMobile: "About",
+    to: "/about",
+  },
+  {
+    id: "privacy",
+    labelDesktop: "Privacy Policy",
+    labelTablet: "Privacy Policy",
+    labelMobile: "Privacy",
+    to: "/privacy",
+  },
+  {
+    id: "terms",
+    labelDesktop: "Terms of Service",
+    labelTablet: "Terms",
+    labelMobile: "Terms",
+    to: "/terms",
+  },
+  {
+    id: "delete-account",
+    labelDesktop: "Delete Account",
+    labelTablet: "Delete Account",
+    labelMobile: "Delete Account",
+    to: "/delete-account",
   },
 ];

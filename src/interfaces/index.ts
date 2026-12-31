@@ -1,5 +1,8 @@
 export type {
   DiaryVisibilityKey,
+  EcosystemLoopStep,
+  FaqItem,
+  FooterLinkItem,
   HeartDiaryMoodStamp,
   HeroModuleTag,
   ModeKey,
@@ -14,6 +17,9 @@ export type {
   TwoModesPrivacyNote,
 } from "./landingInterface";
 export {
+  ECOSYSTEM_LOOP_STEPS,
+  FAQ_ITEMS,
+  FOOTER_LINKS,
   HEART_DIARY_MOODS,
   HERO_MODULE_TAGS,
   HOME_NAV_LINKS,
@@ -27,12 +33,15 @@ export {
   TWO_MODES_PRIVACY_NOTE,
 } from "./landingInterface";
 export type {
+  PlanFeatureItem,
   PlusCurrencyCode,
   PlusCurrencyOffer,
 } from "./plusInterface";
 export {
+  FREE_PLAN_FEATURES,
   FREE_SPARK_LIST_CAP,
   FREE_SPARK_MAGIC_LIMIT,
   PLUS_OFFERS,
+  PLUS_PLAN_FEATURES,
   PLUS_SPARK_MAGIC_LIMIT,
 } from "./plusInterface";

@@ -1,9 +1,12 @@
-import { motion, useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 
 type PairedMascotsProps = {
   className?: string;
   animateEntrance?: boolean;
+  animateOnView?: boolean;
   entranceDelay?: number;
+  variant?: "light" | "dark";
 };
 
 const HOVER_SPRING = {
@@ -53,13 +56,24 @@ const FILL_BOX_CENTER = {
 const PairedMascots = ({
   className = "w-[188px]",
   animateEntrance = false,
+  animateOnView = false,
   entranceDelay = 0.45,
+  variant = "light",
 }: PairedMascotsProps) => {
+  const svgRef = useRef<SVGSVGElement>(null);
+  const isInView = useInView(svgRef, { once: true, amount: "some" });
   const prefersReducedMotion = useReducedMotion();
-  const shouldAnimate = animateEntrance && !prefersReducedMotion;
+
+  const shouldAnimate = (animateEntrance || animateOnView) && !prefersReducedMotion;
+  const isRevealed = !animateOnView || isInView;
+  const outlineStroke =
+    variant === "dark" ? "var(--color-cream)" : "var(--color-ink)";
+  const sparkleFill =
+    variant === "dark" ? "var(--color-yellow)" : "var(--color-cream)";
 
   return (
     <motion.svg
+      ref={svgRef}
       viewBox="0 0 188 150"
       fill="none"
       aria-hidden="true"
@@ -70,7 +84,7 @@ const PairedMascots = ({
     >
       <motion.g
         initial={shouldAnimate ? { opacity: 0, y: 14, scale: 0 } : false}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
+        animate={isRevealed ? { opacity: 1, y: 0, scale: 1 } : undefined}
         transition={
           shouldAnimate
             ? { ...ENTRY_POP_SPRING, delay: entranceDelay + 0.3 }
@@ -88,7 +102,7 @@ const PairedMascots = ({
 
       <motion.path
         initial={shouldAnimate ? { opacity: 0, scale: 0.4, x: 6, y: 6 } : false}
-        animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
+        animate={isRevealed ? { opacity: 1, scale: 1, x: 0, y: 0 } : undefined}
         transition={
           shouldAnimate
             ? { ...ENTRY_POP_SPRING, delay: entranceDelay + 0.38 }
@@ -96,14 +110,14 @@ const PairedMascots = ({
         }
         style={FILL_BOX_CENTER}
         d="M22.22 25.64 L35.89 34.18 M15.38 41.02 L30.76 44.44 M30.76 13.67 L41.02 25.64"
-        stroke="var(--color-ink)"
+        stroke={outlineStroke}
         strokeWidth="3.4"
         strokeLinecap="round"
       />
 
       <motion.g
         initial={shouldAnimate ? { opacity: 0, scale: 0, rotate: -90 } : false}
-        animate={{ opacity: 1, scale: 1, rotate: 0 }}
+        animate={isRevealed ? { opacity: 1, scale: 1, rotate: 0 } : undefined}
         transition={
           shouldAnimate
             ? { ...ENTRY_POP_SPRING, delay: entranceDelay + 0.44 }
@@ -115,8 +129,8 @@ const PairedMascots = ({
           variants={SPARKLE_HOVER_VARIANTS}
           style={FILL_BOX_CENTER}
           d="M164.07 18.8 L167.49 29.05 L177.75 32.47 L167.49 35.89 L164.07 46.15 L160.65 35.89 L150.4 32.47 L160.65 29.05 L164.07 18.8 Z"
-          fill="var(--color-cream)"
-          stroke="var(--color-ink)"
+          fill={sparkleFill}
+          stroke={outlineStroke}
           strokeWidth="2.15"
           strokeLinejoin="round"
         />
@@ -124,7 +138,7 @@ const PairedMascots = ({
 
       <motion.g
         initial={shouldAnimate ? { opacity: 0, y: 26, scale: 0.72, rotate: -10 } : false}
-        animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+        animate={isRevealed ? { opacity: 1, y: 0, scale: 1, rotate: 0 } : undefined}
         transition={
           shouldAnimate
             ? { ...ENTRY_HOP_SPRING, delay: entranceDelay }
@@ -132,7 +146,7 @@ const PairedMascots = ({
         }
         style={FILL_BOX_CENTER}
       >
-        <g stroke="var(--color-ink)" strokeWidth="5.1" strokeLinecap="round">
+        <g stroke={outlineStroke} strokeWidth="5.1" strokeLinecap="round">
           <line x1="47.85" y1="121.35" x2="41.02" y2="143.56" />
           <line x1="75.2" y1="123.05" x2="80.33" y2="143.56" />
         </g>
@@ -142,7 +156,7 @@ const PairedMascots = ({
             cy="87.16"
             r="39.31"
             fill="var(--color-pink)"
-            stroke="var(--color-ink)"
+            stroke={outlineStroke}
             strokeWidth="3"
           />
           <circle cx="53.84" cy="81.18" r="3.85" fill="var(--color-ink)" />
@@ -158,7 +172,7 @@ const PairedMascots = ({
 
       <motion.g
         initial={shouldAnimate ? { opacity: 0, y: 28, scale: 0.72, rotate: 10 } : false}
-        animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+        animate={isRevealed ? { opacity: 1, y: 0, scale: 1, rotate: 0 } : undefined}
         transition={
           shouldAnimate
             ? { ...ENTRY_HOP_SPRING, delay: entranceDelay + 0.12 }
@@ -166,7 +180,7 @@ const PairedMascots = ({
         }
         style={FILL_BOX_CENTER}
       >
-        <g stroke="var(--color-ink)" strokeWidth="5.1" strokeLinecap="round">
+        <g stroke={outlineStroke} strokeWidth="5.1" strokeLinecap="round">
           <line x1="117.93" y1="124.76" x2="112.8" y2="143.56" />
           <line x1="145.27" y1="123.05" x2="152.11" y2="143.56" />
         </g>
@@ -180,7 +194,7 @@ const PairedMascots = ({
               rx="18.8"
               transform="translate(9.99 0) rotate(8)"
               fill="var(--color-yellow)"
-              stroke="var(--color-ink)"
+              stroke={outlineStroke}
               strokeWidth="3"
             />
             <circle cx="31.22" cy="33.19" r="3.85" fill="var(--color-ink)" />

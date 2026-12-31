@@ -1,4 +1,8 @@
 import {
+  AlongioPlusSection,
+  EcosystemLoopSection,
+  FaqSection,
+  FooterSection,
   HeartDiarySection,
   HeroSection,
   LittleSparksSection,
@@ -35,6 +39,18 @@ const Home = () => {
         aria-hidden="true"
         className="pointer-events-none absolute top-[7139px] -right-[70px] size-[240px] rounded-full bg-indigo/18 md:top-[5867px] md:right-auto md:-left-[130px] md:size-[380px] md:bg-indigo/16 lg:top-[4460px] lg:-left-[180px] lg:size-[540px] 2xl:top-[4420px] 2xl:-left-[160px] 2xl:size-[620px]"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-[7080px] -right-[112px] hidden size-[340px] rounded-full bg-yellow/22 md:block lg:top-[5120px] lg:-right-[160px] lg:size-[460px] 2xl:top-[5080px] 2xl:-right-[140px] 2xl:size-[560px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-[9006px] -left-[90px] size-[220px] rounded-full bg-lavender/42 md:top-[8092px] md:-left-[140px] md:size-[360px] md:bg-lavender/45 lg:top-[5860px] lg:-left-[200px] lg:size-[480px] 2xl:top-[5840px] 2xl:-left-[180px] 2xl:size-[580px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-[9104px] -right-[102px] hidden size-[320px] rounded-full bg-yellow/22 md:block lg:top-[6680px] lg:-right-[180px] lg:size-[440px] 2xl:top-[6640px] 2xl:-right-[150px] 2xl:size-[540px]"
+      />
       <Navbar />
       <main id="main-content" className="relative z-10 w-full px-4 md:px-8 lg:px-[72px]">
         <HeroSection />
@@ -43,7 +59,11 @@ const Home = () => {
         <HeartDiarySection />
         <LittleSparksSection />
         <ThoughtfulAiSection />
+        <EcosystemLoopSection />
+        <AlongioPlusSection />
+        <FaqSection />
       </main>
+      <FooterSection />
     </div>
   );
 };

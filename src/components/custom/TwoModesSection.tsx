@@ -145,7 +145,7 @@ const TwoModesSection = () => {
                 transition={smooth(0.26, 0.72)}
                 className="mt-2.5 font-body text-[14px] leading-[21px] text-ink md:max-w-[600px] md:text-[15.5px] md:leading-[23px] lg:max-w-[620px] lg:text-[17px] lg:leading-[26px]"
               >
-                Switch between Personal Mode and Couple Mode in one tap — without losing your
+                Switch between Personal Mode and Couple Mode anytime — without losing your
                 private corner.
               </motion.p>
             </div>

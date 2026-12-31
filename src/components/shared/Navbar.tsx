@@ -3,6 +3,7 @@ import { animate, motion, useReducedMotion } from "motion/react";
 import { Link, useLocation } from "react-router";
 import { HOME_NAV_LINKS, SITE_LAUNCH_CONFIG } from "../../interfaces";
 import { motionTokens } from "../../styles/motion";
+import { showToast } from "../../utils";
 import Button from "./Button";
 
 const SCROLL_CONDENSE_THRESHOLD = 80;
@@ -44,7 +45,10 @@ const Navbar = () => {
 
   const isHome = location.pathname === "/";
   const isExternalCta = SITE_LAUNCH_CONFIG.googlePlayUrl !== null;
-  const ctaHref = SITE_LAUNCH_CONFIG.googlePlayUrl ?? (isHome ? "#download" : "/#download");
+  const ctaHref = SITE_LAUNCH_CONFIG.googlePlayUrl ?? undefined;
+  const handlePreLaunchCta = () => {
+    showToast(SITE_LAUNCH_CONFIG.preLaunchToastMessage);
+  };
   const activeRouteNavId =
     HOME_NAV_LINKS.find((item) => item.isRoute && location.pathname === item.href)?.id ?? null;
   const highlightedNavId = hoveredNavId ?? activeRouteNavId;
@@ -271,6 +275,7 @@ const Navbar = () => {
           <Button
             href={ctaHref}
             external={isExternalCta}
+            onClick={isExternalCta ? undefined : handlePreLaunchCta}
             showArrow
             ariaLabel={
               isExternalCta

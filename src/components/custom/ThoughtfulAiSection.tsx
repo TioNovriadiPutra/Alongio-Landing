@@ -425,7 +425,7 @@ const ThoughtfulAiSection = () => {
                     whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                     whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
                     transition={SPRING_HOVER}
-                    className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-pill bg-ink px-4 font-body text-[12px] font-bold leading-none text-cream md:min-h-[42px] md:px-5 md:text-[13px]"
+                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-pill bg-ink px-4 font-body text-[12px] font-bold leading-none text-cream md:px-5 md:text-[13px]"
                   >
                     <span aria-hidden="true">{keptInDiary ? "✓" : "♡"}</span>
                     <span className="sm:hidden">
@@ -443,7 +443,7 @@ const ThoughtfulAiSection = () => {
                     whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                     whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
                     transition={SPRING_HOVER}
-                    className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-pill border-2 bg-cream px-4 font-body text-[12px] font-bold leading-none text-ink transition-[border-color,box-shadow] duration-200 ease-enter md:min-h-[42px] md:px-5 md:text-[13px] ${
+                    className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-pill border-2 bg-cream px-4 font-body text-[12px] font-bold leading-none text-ink transition-[border-color,box-shadow] duration-200 ease-enter md:px-5 md:text-[13px] ${
                       plannedSunday
                         ? "border-ink shadow-sticker-sm"
                         : "border-transparent hover:border-ink/35"
@@ -536,7 +536,7 @@ const ThoughtfulAiSection = () => {
                         whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                         whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
                         transition={SPRING_HOVER}
-                        className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-pill border-2 px-3.5 font-body text-[12px] font-bold leading-none text-ink transition-[border-color,box-shadow] duration-200 ease-enter md:min-h-[40px] md:px-4 md:text-[13px] ${preset.surfaceClass} ${
+                        className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-pill border-2 px-3.5 font-body text-[12px] font-bold leading-none text-ink transition-[border-color,box-shadow] duration-200 ease-enter md:px-4 md:text-[13px] ${preset.surfaceClass} ${
                           isActive
                             ? "border-ink shadow-sticker-sm"
                             : "border-transparent hover:border-ink/35"
@@ -590,7 +590,7 @@ const ThoughtfulAiSection = () => {
                           ? { duration: 0 }
                           : { duration: 0.22, ease: EASE_CALM }
                       }
-                      className="inline-flex min-h-[38px] items-center rounded-pill bg-green px-4 font-body text-[12px] font-bold leading-none text-ink md:min-h-[40px] md:px-5 md:text-[13px]"
+                      className="inline-flex min-h-[44px] items-center rounded-pill bg-green px-4 font-body text-[12px] font-bold leading-none text-ink md:px-5 md:text-[13px]"
                     >
                       {activePreset.idea}
                     </motion.span>
