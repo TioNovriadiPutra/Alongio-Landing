@@ -9,26 +9,35 @@
 <p><strong>Life is better in two.</strong></p>
 
 <p>
-  The public landing page, interactive product showcase, and legal hub for <strong>Alongio</strong> at <strong>alongio.id</strong>.<br />
+  The public landing page, interactive product showcase, and legal hub for <strong>Alongio</strong>, live at <a href="https://alongio.id"><strong>alongio.id</strong></a>.<br />
   Designed so visiting the website feels like stepping straight into the app before you ever tap download.
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Website-alongio.id-29272B?style=for-the-badge&labelColor=29272B&color=A6A3E3" alt="Website alongio.id" />
+  <a href="https://alongio.id">
+    <img src="https://img.shields.io/badge/Live_Site-alongio.id-29272B?style=for-the-badge&labelColor=29272B&color=A6A3E3" alt="Visit live website alongio.id" />
+  </a>
   <img src="https://img.shields.io/badge/App_Launch-Early_January-29272B?style=for-the-badge&labelColor=29272B&color=F3D36B" alt="Launching Early January" />
-  <img src="https://img.shields.io/badge/Pages-All_5_Routes_Complete-29272B?style=for-the-badge&labelColor=29272B&color=A1C5A1" alt="All 5 Routes Complete" />
+  <img src="https://img.shields.io/badge/Pages-All_5_Routes_Live-29272B?style=for-the-badge&labelColor=29272B&color=A1C5A1" alt="All 5 Routes Live" />
   <img src="https://img.shields.io/badge/Responsive-320px_to_1920px-29272B?style=for-the-badge&labelColor=29272B&color=E88C9F" alt="Responsive 320px to 1920px" />
   <img src="https://img.shields.io/badge/Brand-Romantic_Playful_Geometric-29272B?style=for-the-badge&labelColor=29272B&color=DDD5F3" alt="Romantic Playful Geometric" />
 </p>
 
 <p>
+  <a href="https://alongio.id"><strong>Visit alongio.id ↗</strong></a> •
   <a href="#why-this-website-exists">Why This Site</a> •
   <a href="#inside-the-landing-page">Inside the Landing Page</a> •
   <a href="#interactive-web-highlights">Interactive Highlights</a> •
-  <a href="#site-map--status">Site Map</a> •
+  <a href="#site-map--live-pages">Live Pages</a> •
   <a href="#web-brand-system">Brand System</a> •
   <a href="#about-alongio">About Alongio</a>
 </p>
+
+<br />
+
+<a href="https://alongio.id">
+  <img src="public/og-image.png" alt="Alongio live website preview at alongio.id" width="840" />
+</a>
 
 </div>
 
@@ -107,15 +116,15 @@ This landing page is designed to feel alive without overwhelming the reader:
 
 ---
 
-## Site Map & Status
+## Site Map & Live Pages
 
 | Route | Purpose | Status |
 | :--- | :--- | :---: |
-| **`/`** | Flagship 10-section Home landing page &amp; interactive brand showcase | **Complete** |
-| **`/about`** | Founder story, 3 quiet building promises, and social hub (`Tio Novriadi Putra`) | **Complete** |
-| **`/privacy`** | 10-section plain-English Privacy Policy with scroll-spy TOC (Google Play Console ready) | **Complete** |
-| **`/terms`** | 10-section Terms of Service, *One Plan for Two* billing rules &amp; AI boundaries | **Complete** |
-| **`/delete-account`** | 3-step Account &amp; Data Deletion guide with pre-filled request card (Google Play Data Safety ready) | **Complete** |
+| [**`/`**](https://alongio.id/) | Flagship 10-section Home landing page &amp; interactive brand showcase | **Live** |
+| [**`/about`**](https://alongio.id/about) | Founder story, 3 quiet building promises, and social hub (`Tio Novriadi Putra`) | **Live** |
+| [**`/privacy`**](https://alongio.id/privacy) | 10-section plain-English Privacy Policy with scroll-spy TOC (Google Play Console ready) | **Live** |
+| [**`/terms`**](https://alongio.id/terms) | 10-section Terms of Service, *One Plan for Two* billing rules &amp; AI boundaries | **Live** |
+| [**`/delete-account`**](https://alongio.id/delete-account) | 3-step Account &amp; Data Deletion guide with pre-filled request card (Google Play Data Safety ready) | **Live** |
 
 ---
 
