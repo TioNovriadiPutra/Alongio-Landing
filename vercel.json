@@ -5,7 +5,7 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!assets/|.*\\.(?:js|css|svg|png|webp|jpg|jpeg|ico|ttf|woff2|json|xml|txt|webmanifest)$).*)",
+      "source": "/((?!assets/|_vercel/|.*\\.(?:js|css|svg|png|webp|jpg|jpeg|ico|ttf|woff2|json|xml|txt|webmanifest)$).*)",
       "destination": "/index.html"
     }
   ],
