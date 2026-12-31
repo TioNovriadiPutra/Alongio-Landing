@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import { MotionConfig } from "motion/react";
 import { Toast } from "./components/shared";
 import { AppRoute } from "./routes";
@@ -7,6 +8,7 @@ const App = () => {
     <MotionConfig reducedMotion="user">
       <AppRoute />
       <Toast />
+      <Analytics />
     </MotionConfig>
   );
 };
