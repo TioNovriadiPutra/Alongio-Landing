@@ -1,61 +1,14 @@
 import { useEffect } from "react";
-import {
-  DeleteAccountClosingFooterSection,
-  DeleteAccountDetailsSection,
-  DeleteAccountHeroSection,
-  DeleteAccountStepsSection,
-} from "../components/custom";
+import DeleteAccountClosingFooterSection from "../components/custom/DeleteAccountClosingFooterSection";
+import DeleteAccountDetailsSection from "../components/custom/DeleteAccountDetailsSection";
+import DeleteAccountHeroSection from "../components/custom/DeleteAccountHeroSection";
+import DeleteAccountStepsSection from "../components/custom/DeleteAccountStepsSection";
 import { Navbar } from "../components/shared";
-import { applyPageSeo, SITE_ORIGIN } from "../utils";
-
-const DELETE_ACCOUNT_SEO_JSON_LD = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": `${SITE_ORIGIN}/delete-account#webpage`,
-      url: `${SITE_ORIGIN}/delete-account`,
-      name: "Account & Data Deletion — Alongio",
-      description:
-        "How to permanently delete your Alongio account, synced Firestore records, and Cloudinary photos, plus what stays separate under Google Play Data Safety.",
-      inLanguage: "en",
-      dateModified: "2026-12-30",
-      isPartOf: {
-        "@id": `${SITE_ORIGIN}/#website`,
-      },
-      publisher: {
-        "@id": `${SITE_ORIGIN}/#organization`,
-      },
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${SITE_ORIGIN}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Account & Data Deletion",
-          item: `${SITE_ORIGIN}/delete-account`,
-        },
-      ],
-    },
-  ],
-};
+import { applyPageSeo, DELETE_ACCOUNT_SEO_CONFIG } from "../utils";
 
 const DeleteAccount = () => {
   useEffect(() => {
-    applyPageSeo({
-      title: "Account & Data Deletion — Alongio",
-      description:
-        "How to permanently delete your Alongio account, synced Firestore records, and Cloudinary photos, plus what stays separate under Google Play Data Safety.",
-      path: "/delete-account",
-      jsonLd: DELETE_ACCOUNT_SEO_JSON_LD,
-    });
+    applyPageSeo(DELETE_ACCOUNT_SEO_CONFIG);
   }, []);
 
   return (

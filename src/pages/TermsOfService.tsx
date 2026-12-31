@@ -1,61 +1,14 @@
 import { useEffect } from "react";
-import {
-  TermsClosingFooterSection,
-  TermsDocumentSection,
-  TermsHeroSection,
-  TermsSummarySection,
-} from "../components/custom";
+import TermsClosingFooterSection from "../components/custom/TermsClosingFooterSection";
+import TermsDocumentSection from "../components/custom/TermsDocumentSection";
+import TermsHeroSection from "../components/custom/TermsHeroSection";
+import TermsSummarySection from "../components/custom/TermsSummarySection";
 import { Navbar } from "../components/shared";
-import { applyPageSeo, SITE_ORIGIN } from "../utils";
-
-const TERMS_SEO_JSON_LD = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": `${SITE_ORIGIN}/terms#webpage`,
-      url: `${SITE_ORIGIN}/terms`,
-      name: "Terms of Service — Alongio",
-      description:
-        "Plain-English Terms of Service for Alongio: content ownership, Couple Mode boundaries, Alongio Plus (One Plan for Two) billing, and gentle AI terms.",
-      inLanguage: "en",
-      dateModified: "2026-12-30",
-      isPartOf: {
-        "@id": `${SITE_ORIGIN}/#website`,
-      },
-      publisher: {
-        "@id": `${SITE_ORIGIN}/#organization`,
-      },
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${SITE_ORIGIN}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Terms of Service",
-          item: `${SITE_ORIGIN}/terms`,
-        },
-      ],
-    },
-  ],
-};
+import { applyPageSeo, TERMS_SEO_CONFIG } from "../utils";
 
 const TermsOfService = () => {
   useEffect(() => {
-    applyPageSeo({
-      title: "Terms of Service — Alongio",
-      description:
-        "Plain-English Terms of Service for Alongio: content ownership, Couple Mode boundaries, Alongio Plus (One Plan for Two) billing, and gentle AI terms.",
-      path: "/terms",
-      jsonLd: TERMS_SEO_JSON_LD,
-    });
+    applyPageSeo(TERMS_SEO_CONFIG);
   }, []);
 
   return (
