@@ -176,7 +176,7 @@ export const DELETE_SIDEBAR_CONTENT: DeleteSidebarContent = {
   statusCard: {
     eyebrow: "IN-APP STATUS",
     title: "Why email instead of an in-app button?",
-    body: "In-app self-delete (Profile → Account → Delete account) is currently disabled during pre-launch. Until it launches, this verified web and email request is our active official path.",
+    body: "In-app self-delete (Me → Account → Delete account) is currently disabled during pre-launch. Until it launches, this verified web and email request is our active official path.",
   },
   relatedCard: {
     eyebrow: "ALSO IN LEGAL",
@@ -204,7 +204,7 @@ export const DELETE_SECTIONS: readonly DeleteSectionItem[] = [
     heading: "How to Request Account Deletion for Alongio",
     pillSurfaceClass: "bg-pink",
     paragraph:
-      "You can permanently delete your Alongio account and associated personal data at any time at no cost. Because in-app self-delete (Profile → Account → Delete account) is currently disabled during Android pre-launch, all deletion requests are handled directly through this verified web and email flow.",
+      "You can permanently delete your Alongio account and associated personal data at any time at no cost. Because in-app self-delete (Me → Account → Delete account) is currently disabled during Android pre-launch, all deletion requests are handled directly through this verified web and email flow.",
     bullets: [
       "Send an email to privacy@alongio.id from the exact email address linked to your Alongio account.",
       'Use the subject line: "Delete My Alongio Account" (or "Delete Specific Alongio Data" if you only want partial removal).',
@@ -284,7 +284,7 @@ export const DELETE_SECTIONS: readonly DeleteSectionItem[] = [
     bullets: [
       "Delete individual Tiny Planner tasks, recurring routines, Heart Diary entries, or Spark List items anytime.",
       "Remove or replace any Heart Diary photo or profile avatar. Alongio automatically triggers signed cleanup in Cloudinary to erase the previous image.",
-      'Turn off "Personalize & improve AI" under Profile → Privacy to opt out of mood and planner personalization without losing your planner or diary.',
+      'Turn off "Personalize & improve AI" under Me → Privacy to opt out of mood and planner personalization without losing your planner or diary.',
       "Disconnect your Couple Space under Us / Couple settings while keeping your Personal Mode account active.",
     ],
   },

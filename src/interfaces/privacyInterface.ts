@@ -385,7 +385,7 @@ export const PRIVACY_SECTIONS: readonly PrivacySectionItem[] = [
         id: "opt-out-control",
         lead: "Full Opt-Out Control:",
         detail:
-          'You can turn off "Personalize & improve AI" anytime in Profile → Privacy inside the app, or email privacy@alongio.id to opt out of future de-identified AI research and training datasets without losing core planner or diary access.',
+          'You can turn off "Personalize & improve AI" anytime in Me → Privacy inside the app, or email privacy@alongio.id to opt out of future de-identified AI research and training datasets without losing core planner or diary access.',
       },
     ],
     callout: {
@@ -461,7 +461,7 @@ export const PRIVACY_SECTIONS: readonly PrivacySectionItem[] = [
     heading: "Your Controls, Rights & Account Deletion",
     pillSurfaceClass: "bg-pink",
     paragraphs: [
-      'You stay in charge of your information. Inside the app, you can edit your profile, switch entry visibility between Personal and Shared, turn off notifications, disconnect a partner, or disable "Personalize & improve AI" under Profile → Privacy.',
+      'You stay in charge of your information. Inside the app, you can edit your profile, switch entry visibility between Personal and Shared, turn off notifications, disconnect a partner, or disable "Personalize & improve AI" under Me → Privacy.',
       "Depending on your region—including under Indonesia’s Personal Data Protection Law (UU PDP), GDPR, and CCPA/CPRA—you have the right to access, correct, export, withdraw consent for AI personalization or de-identified training, permanently delete your personal data, or lodge a complaint with your local data protection authority.",
     ],
     callout: {
